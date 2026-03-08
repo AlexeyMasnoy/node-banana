@@ -5,6 +5,36 @@
 const { createServer } = require('http');
 const next = require('next');
 
+/**
+ * Configure outbound proxy for Node fetch/http(s) in local/server runtime.
+ * Priority:
+ * 1) AI_PROXY_URL (project-specific)
+ * 2) Existing HTTPS_PROXY / HTTP_PROXY
+ */
+function configureProxyEnv() {
+  const proxyUrl = process.env.AI_PROXY_URL || process.env.HTTPS_PROXY || process.env.HTTP_PROXY;
+
+  if (!proxyUrl) {
+    return;
+  }
+
+  process.env.NODE_USE_ENV_PROXY = '1';
+
+  // If only AI_PROXY_URL is set, map it to standard proxy vars used by Node runtime.
+  if (!process.env.HTTPS_PROXY) {
+    process.env.HTTPS_PROXY = proxyUrl;
+  }
+  if (!process.env.HTTP_PROXY) {
+    process.env.HTTP_PROXY = proxyUrl;
+  }
+
+  console.log('> Proxy enabled for outbound AI/provider requests');
+  console.log(`> HTTPS_PROXY=${process.env.HTTPS_PROXY}`);
+  console.log(`> HTTP_PROXY=${process.env.HTTP_PROXY}`);
+}
+
+configureProxyEnv();
+
 const dev = process.env.NODE_ENV !== 'production';
 const hostname = 'localhost';
 const port = process.env.PORT || 3000;
