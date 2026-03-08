@@ -53,6 +53,18 @@ GEMINI_API_KEY=your_gemini_api_key
 OPENAI_API_KEY=your_openai_api_key      # Optional, for OpenAI LLM provider
 REPLICATE_API_KEY=your_replicate_api_key  # Optional, beta
 FAL_API_KEY=your_fal_api_key              # Optional, beta
+
+# Optional proxy for restricted countries/networks
+# If set, local Node Banana server (localhost) routes outbound AI/provider requests via this proxy
+# Formats:
+# - No auth:  http://HOST:PORT
+# - With auth: http://USERNAME:PASSWORD@HOST:PORT
+# Example:
+# AI_PROXY_URL=http://127.0.0.1:7890
+# AI_PROXY_URL=http://myuser:mypass@127.0.0.1:7890
+# If password contains special chars (@, :, #, /), URL-encode it
+AI_PROXY_URL=http://127.0.0.1:7890
+# You can also use standard HTTPS_PROXY / HTTP_PROXY instead
 ```
 
 ### Installation
